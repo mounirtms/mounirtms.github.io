@@ -2,6 +2,20 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
+/**
+ * AdSense — intentionally inert.
+ *
+ * The publisher account is created but NOT yet approved, so nothing is loaded
+ * by default: no third-party script, no ad requests, no auto-ads. This keeps the
+ * site inside Google's guidance to add AdSense code only once the account is
+ * approved and the site is ready to serve ads.
+ *
+ * Also a business decision: this is a B2B services site, so qualified leads
+ * matter more than impressions. Leave this false unless that changes.
+ */
+const ADSENSE_CLIENT_ID = "ca-pub-5481732981503859";
+const ADS_ENABLED = false;
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -153,6 +167,24 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+        {/*
+          AdSense — intentionally inert.
+          The publisher account (ca-pub-5481732981503859) is not approved yet.
+
+          NOTE: this is a B2B services site (Magento extensions, Yalidine
+          integration, ETL). Display ads are the wrong monetisation model here —
+          the revenue comes from qualified B2B leads, not impressions. Keep this
+          disabled unless that changes; a "request a quote" funnel is the better
+          lever. No auto-ads are used anywhere.
+        */}
+        {ADS_ENABLED && (
+          <script
+            async
+            crossOrigin="anonymous"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+          />
+        )}
       </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
