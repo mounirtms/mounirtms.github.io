@@ -8,7 +8,7 @@
 
 **28 Professional Extensions for the Algerian E-commerce Market**
 
-*Developed by Mounir Abderrahmani | Techno Stationery*
+*Developed by Mounir Abderrahmani | MAB Modules*
 
 </div>
 
@@ -218,7 +218,7 @@ bin/magento cache:flush
 
 ## Development History
 
-Developed through **38+ intensive development sessions** on Beta Techno Stationery environment:
+Developed through **38+ intensive development sessions** on the MAB Modules environment:
 
 - **Sessions 1-10**: Core infrastructure
 - **Sessions 11-20**: E-commerce features
@@ -237,7 +237,7 @@ Developed through **38+ intensive development sessions** on Beta Techno Statione
 
 [GitHub](https://github.com/mounirtms) | [Portfolio](https://mounir1.github.io) | [Email](mailto:mounir.webdev@gmail.com)
 
-© 2026 Techno Stationery | MIT License
+© 2026 MAB Modules | MIT License
 
 </div>
 

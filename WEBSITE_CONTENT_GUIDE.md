@@ -422,7 +422,7 @@ A: We accept bank transfer, PayPal, and local payment methods for Algerian custo
 - Yalidine Magento integration
 - Algerian e-commerce solutions
 - Magento extensions Algeria
-- Techno Stationery modules
+- MAB Modules
 
 ### Secondary Keywords
 - Multi-source inventory Magento

@@ -1,742 +1,346 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAB Modules - Professional Magento 2 Extensions</title>
-    <!-- Google Search Console verification. Replace PASTE_YOUR_GSC_TOKEN_HERE with the
-         token from https://search.google.com/search-console (property: mab-modules),
-         then redeploy. -->
-    <meta name="google-site-verification" content="PASTE_YOUR_GSC_TOKEN_HERE" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Professional Magento 2 and Adobe Commerce extensions — multi-source commerce, checkout, carrier integration and a built-in licensing framework. Packaged for resale.">
+<style>:root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>MAB Modules</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+  /* Layout: slim sticky header; thesis hero; module catalogue grid; capability strip; editions; contact. */
+  :root {
+    --bg: #f6f8fa; --surface: #ffffff; --surface-2: #eef1f5; --line: #dde2ea;
+    --fg: #141821; --muted: #5a6474; --faint: #889;
+    --accent: #0f9e8f; --accent-ink: #0b7367; --accent-soft: #daf2ee;
+    --ok: #2e7d4f; --warn: #b26a00;
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --maxw: 1080px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1016; --surface: #141a22; --surface-2: #1b222c; --line: #27303c;
+      --fg: #e8edf4; --muted: #9aa6b6; --faint: #6c7788;
+      --accent: #2bd4bf; --accent-ink: #7febdd; --accent-soft: #0f2a28;
+      --ok: #5bd08a; --warn: #e0a84a; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1016; --surface: #141a22; --surface-2: #1b222c; --line: #27303c;
+    --fg: #e8edf4; --muted: #9aa6b6; --faint: #6c7788;
+    --accent: #2bd4bf; --accent-ink: #7febdd; --accent-soft: #0f2a28;
+    --ok: #5bd08a; --warn: #e0a84a; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: var(--maxw); margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+  a { color: inherit; }
+  .mono { font-family: var(--mono); }
+  .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); }
 
-    <meta name="description" content="28 professional Magento 2 extensions designed for the Algerian e-commerce market. Yalidine shipping, multi-source inventory, enhanced checkout, and more.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+  /* header */
+  header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--bg); }
+  .bar .wrap { display: flex; align-items: center; gap: 1.2rem; padding-block: 0.7rem; }
+  .brand { display: flex; align-items: center; gap: 0.55rem; font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .brand .glyph { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; background: var(--accent); color: #04120f; font-family: var(--mono); font-weight: 700; font-size: 0.9rem; }
+  nav.links { margin-left: auto; display: flex; gap: 1.3rem; align-items: center; }
+  nav.links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.92rem; }
+  nav.links a:hover { color: var(--fg); }
+  .icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+  .icon-btn:hover { color: var(--fg); border-color: var(--accent); }
+  @media (max-width: 720px) { nav.links a.navlink { display: none; } }
 
-    <!-- Firebase SDK -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-analytics.js";
-        import { getFirestore } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-firestore.js";
-        import { getStorage } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-storage.js";
+  /* hero */
+  .hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem); padding-bottom: 3.5rem; background:
+    radial-gradient(900px 380px at 82% -12%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
+  .hero h1 { font-size: clamp(2.1rem, 6vw, 3.5rem); font-weight: 700; max-width: 16ch; }
+  .hero p.lead { color: var(--muted); font-size: clamp(1.02rem, 2.4vw, 1.2rem); max-width: 56ch; margin-top: 1.1rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.8rem; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.95rem; padding: 0.7rem 1.2rem; border-radius: 9px; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+  .btn.primary { background: var(--accent); color: #04120f; }
+  .btn.primary:hover { background: var(--accent-ink); }
+  .btn.ghost { border-color: var(--line); color: var(--fg); background: var(--surface); }
+  .btn.ghost:hover { border-color: var(--accent); }
+  .stats { display: flex; flex-wrap: wrap; gap: 2.2rem; margin-top: 2.8rem; }
+  .stat .n { font-family: var(--display); font-weight: 700; font-size: 1.7rem; }
+  .stat .l { color: var(--muted); font-size: 0.85rem; }
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyC24K1vxDUPy5-IAm92FpLOBYaoYTx5pqo",
-            authDomain: "mab-modules.firebaseapp.com",
-            projectId: "mab-modules",
-            storageBucket: "mab-modules.firebasestorage.app",
-            messagingSenderId: "831474924196",
-            appId: "1:831474924196:web:a6f92ab9a0cdf3facd4431",
-            measurementId: "G-SEPZWBWJ6P"
-        };
+  /* sections */
+  section { padding-block: 3.4rem; }
+  .sec-head { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.8rem; }
+  .sec-head h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 600; }
+  .sec-head p { color: var(--muted); max-width: 60ch; margin: 0; }
 
-        // Initialize Firebase
-        const fbApp = initializeApp(firebaseConfig);
-        const fbAnalytics = getAnalytics(fbApp);
-        const fbDb = getFirestore(fbApp);
-        const fbStorage = getStorage(fbApp);
+  /* module grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+  .card .top { display: flex; align-items: center; gap: 0.7rem; }
+  .card .ic { width: 38px; height: 38px; flex: none; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); display: grid; place-items: center; }
+  .card .ic svg { width: 20px; height: 20px; }
+  .card h3 { font-family: var(--mono); font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; word-break: break-word; }
+  .card .ver { font-family: var(--mono); font-size: 0.68rem; color: var(--faint); }
+  .card p { color: var(--muted); font-size: 0.9rem; margin: 0; }
+  .card ul { margin: 0.2rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+  .card li { font-size: 0.82rem; color: var(--fg); display: flex; gap: 0.5rem; align-items: flex-start; }
+  .card li::before { content: ""; width: 6px; height: 6px; margin-top: 0.5rem; border-radius: 50%; background: var(--accent); flex: none; }
 
-        // Expose to window for use in other scripts
-        window.firebaseApp = fbApp;
-        window.firebaseDb = fbDb;
-        window.firebaseStorage = fbStorage;
-    </script>
+  /* capability strip */
+  .caps { background: var(--surface-2); border-block: 1px solid var(--line); }
+  .cap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.4rem 1.6rem; }
+  .cap { display: flex; gap: 0.7rem; align-items: flex-start; }
+  .cap svg { width: 20px; height: 20px; color: var(--accent-ink); flex: none; margin-top: 0.15rem; }
+  .cap b { display: block; font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
+  .cap span { color: var(--muted); font-size: 0.84rem; }
+
+  /* editions */
+  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; align-items: start; }
+  .tier { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .tier.feature { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .tier .name { font-family: var(--display); font-weight: 700; font-size: 1.25rem; }
+  .tier .who { color: var(--muted); font-size: 0.86rem; min-height: 2.4em; }
+  .tier .price { font-family: var(--mono); font-size: 0.82rem; color: var(--accent-ink); letter-spacing: 0.02em; }
+  .tier ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .tier li { font-size: 0.88rem; display: flex; gap: 0.55rem; align-items: flex-start; color: var(--fg); }
+  .tier li svg { width: 16px; height: 16px; color: var(--ok); flex: none; margin-top: 0.2rem; }
+  .tier .tag { font-family: var(--mono); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.12em; color: #04120f; background: var(--accent); padding: 0.15rem 0.5rem; border-radius: 999px; align-self: flex-start; }
+
+  /* contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+  @media (max-width: 720px) { .contact-grid { grid-template-columns: 1fr; } }
+  .field { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 0.9rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .field .k { font-size: 0.76rem; color: var(--muted); font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  .field .v { font-family: var(--mono); font-size: 0.92rem; word-break: break-all; }
+  .field button { font-family: var(--body); font-size: 0.8rem; font-weight: 600; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); border-radius: 7px; padding: 0.35rem 0.7rem; cursor: pointer; }
+  .field button:hover { border-color: var(--accent); }
+  form.quote { display: flex; flex-direction: column; gap: 0.7rem; }
+  form.quote label { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+  form.quote input, form.quote textarea, form.quote select { font-family: var(--body); font-size: 0.92rem; width: 100%; padding: 0.6rem 0.7rem; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+  form.quote textarea { min-height: 84px; resize: vertical; }
+  .note { font-size: 0.82rem; color: var(--muted); }
+  .note.ok { color: var(--ok); }
+
+  footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: 0.85rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--fg); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  html { scroll-behavior: smooth; }
+</style>
+
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <div class="logo-icon">
-                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="40" height="40" rx="8" fill="url(#logo-gradient)"/>
-                        <path d="M12 28V14L20 22L28 14V28" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <defs>
-                            <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
-                                <stop stop-color="#4F46E5"/>
-                                <stop offset="1" stop-color="#7C3AED"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                </div>
-                <span class="brand-text">MAB Modules</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#features" data-i18n="nav.features">Features</a></li>
-                <li><a href="#modules" data-i18n="nav.modules">Modules</a></li>
-                <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
-                <li><a href="#about" data-i18n="nav.about">About</a></li>
-                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-            </ul>
-            <div class="nav-actions">
-                <div class="lang-switcher">
-                    <button class="lang-btn" data-lang="en" title="English">
-                        <span class="lang-flag">ðŸ‡¬ðŸ‡§</span>
-                        <span class="lang-label">EN</span>
-                    </button>
-                    <button class="lang-btn" data-lang="fr" title="FranÃ§ais">
-                        <span class="lang-flag">ðŸ‡«ðŸ‡·</span>
-                        <span class="lang-label">FR</span>
-                    </button>
-                    <button class="lang-btn" data-lang="ar" title="Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©">
-                        <span class="lang-flag">ðŸ‡©ðŸ‡¿</span>
-                        <span class="lang-label">AR</span>
-                    </button>
-                </div>
-                <button class="mobile-menu-btn" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
+<header class="bar">
+  <div class="wrap">
+    <span class="brand"><span class="glyph">M</span> MAB&nbsp;Modules</span>
+    <nav class="links">
+      <a class="navlink" href="#modules">Modules</a>
+      <a class="navlink" href="#capabilities">Engineering</a>
+      <a class="navlink" href="#editions">Editions</a>
+      <a class="navlink" href="#contact">Contact</a>
+      <a class="icon-btn" href="https://github.com/mounirtms" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86l-.01 2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn" id="theme" aria-label="Toggle theme" title="Toggle light/dark">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
     </nav>
+  </div>
+</header>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu">
-        <ul>
-            <li><a href="#features" data-i18n="nav.features">Features</a></li>
-            <li><a href="#modules" data-i18n="nav.modules">Modules</a></li>
-            <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
-            <li><a href="#about" data-i18n="nav.about">About</a></li>
-            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-        </ul>
-        <div class="mobile-lang-switcher">
-            <button class="lang-btn" data-lang="en">ðŸ‡¬ðŸ‡§ EN</button>
-            <button class="lang-btn" data-lang="fr">ðŸ‡«ðŸ‡· FR</button>
-            <button class="lang-btn" data-lang="ar">ðŸ‡©ðŸ‡¿ AR</button>
-        </div>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Magento&nbsp;2 · Adobe&nbsp;Commerce extensions</span>
+    <h1>Production modules, engineered to be licensed.</h1>
+    <p class="lead">A catalogue of Magento 2 / Adobe Commerce extensions — multi-source commerce, checkout, carrier integration and a built-in licensing framework — written to PSR-12, unit-tested, and packaged for resale with signed, per-domain licences.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#modules">Browse the modules
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn ghost" href="#editions">Editions &amp; licensing</a>
     </div>
+    <div class="stats">
+      <div class="stat"><div class="n mono">30+</div><div class="l">packaged modules</div></div>
+      <div class="stat"><div class="n mono">2.4.x</div><div class="l">Adobe Commerce / Magento</div></div>
+      <div class="stat"><div class="n mono">PHP&nbsp;8.2–8.3</div><div class="l">tested targets</div></div>
+      <div class="stat"><div class="n mono">Ed25519</div><div class="l">signed licensing</div></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-bg-pattern"></div>
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-badge" data-i18n="hero.badge">Trusted by Algerian E-commerce Businesses</div>
-                <h1 data-i18n="hero.title">Professional Magento 2 Extensions</h1>
-                <h2 data-i18n="hero.subtitle">Built for the Algerian Market</h2>
-                <p class="hero-description" data-i18n="hero.description">
-                    28 powerful modules designed specifically for Algerian e-commerce businesses. From Yalidine shipping integration to multi-source inventory management, we've got your store covered.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#modules" class="btn btn-primary" data-i18n="hero.cta1">Explore Modules</a>
-                    <a href="#pricing" class="btn btn-secondary" data-i18n="hero.cta2">View Pricing</a>
-                    <a href="https://github.com/mounirtms/mounirtms.github.io" class="btn btn-ghost" target="_blank">
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 2.95.957.857-.238 1.767-.357 2.675-.36.91.003 1.816.122 2.675.36 1.942-1.279 2.946-.958 2.946-.958.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        GitHub
-                    </a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-number">28</span>
-                        <span class="stat-label" data-i18n="hero.stats.modules">Modules</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">58</span>
-                        <span class="stat-label" data-i18n="hero.stats.wilayas">Wilayas</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">165+</span>
-                        <span class="stat-label" data-i18n="hero.stats.centers">Centers</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">2.4.x</span>
-                        <span class="stat-label" data-i18n="hero.stats.magento">Magento</span>
-                    </div>
-                </div>
-            </div>
+<section id="modules">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Catalogue</span>
+      <h2>Modules you can ship and sell</h2>
+      <p>Each module is self-contained, dependency-injected, and covered by unit tests. Names shown are the package identifiers.</p>
+    </div>
+    <div class="grid" id="module-grid"></div>
+  </div>
+</section>
+
+<section id="capabilities" class="caps">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Engineering</span>
+      <h2>Built to the platform's standards</h2>
+      <p>The same baseline across every module, so a store owner or a reviewer gets predictable, auditable code.</p>
+    </div>
+    <div class="cap-grid" id="cap-grid"></div>
+  </div>
+</section>
+
+<section id="editions">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Licensing</span>
+      <h2>Editions &amp; licensing model</h2>
+      <p>Every module carries the same licensing framework: an offline-signed licence naming the domains, modules and expiry, verified on the store with no runtime server call. Open editions ship on the Adobe Commerce Marketplace; paid editions are sold direct as encoded builds. Pricing is per project — request a quote.</p>
+    </div>
+    <div class="tiers" id="tier-grid"></div>
+  </div>
+</section>
+
+<section id="contact" class="caps">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Contact</span>
+      <h2>Request access or a quote</h2>
+      <p>Tell me which modules and how many stores. I'll reply with licensing terms and a package.</p>
+    </div>
+    <div class="contact-grid">
+      <div style="display:flex;flex-direction:column;gap:0.8rem">
+        <div class="field">
+          <div><div class="k">Email</div><div class="v" id="email">mounir.webdev@gmail.com</div></div>
+          <button id="copy-email" type="button">Copy</button>
         </div>
-        <div class="hero-wave">
-            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 60L48 55C96 50 192 40 288 45C384 50 480 70 576 75C672 80 768 70 864 60C960 50 1056 40 1152 45C1248 50 1344 70 1392 80L1440 90V120H1392C1344 120 1248 120 1152 120C1056 120 960 120 864 120C768 120 672 120 576 120C480 120 384 120 288 120C192 120 96 120 58 120H0V60Z" fill="white"/>
-            </svg>
+        <div class="field">
+          <div><div class="k">GitHub</div><div class="v">github.com/mounirtms</div></div>
+          <a class="btn ghost" style="padding:0.35rem 0.7rem;font-size:0.8rem" href="https://github.com/mounirtms" target="_blank" rel="noopener">Open</a>
         </div>
-    </section>
+        <p class="note">Modules are delivered as Composer packages or signed archives, with a licence issued for your domains. Updates and support follow the edition.</p>
+      </div>
+      <form class="quote" id="quote">
+        <div><label for="q-name">Name / company</label><input id="q-name" name="name" autocomplete="organization" required></div>
+        <div><label for="q-mods">Modules of interest</label><select id="q-mods" name="mods">
+          <option>Full catalogue</option><option>Multi-source &amp; checkout</option><option>Carrier integration</option><option>Licensing framework</option><option>Something specific</option>
+        </select></div>
+        <div><label for="q-msg">Project &amp; number of stores</label><textarea id="q-msg" name="msg" placeholder="e.g. 3 Adobe Commerce stores, need checkout + carrier modules"></textarea></div>
+        <button class="btn primary" type="submit" style="justify-content:center">Prepare the request</button>
+        <p class="note" id="q-note" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
 
-    <!-- Features Section -->
-    <section id="features" class="features">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge" data-i18n="features.badge">Why Choose Us</span>
-                <h2 class="section-title" data-i18n="features.title">Key Features</h2>
-                <p class="section-subtitle" data-i18n="features.subtitle">Enterprise-grade solutions built for the Algerian market</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <div class="feature-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                        </div>
-                    </div>
-                    <h3 data-i18n="features.yalidine.title">Yalidine Integration</h3>
-                    <p data-i18n="features.yalidine.desc">Real-time shipping with 165+ centers across all 58 Algerian wilayas. Home delivery, stop desk, and pickup options.</p>
-                    <ul class="feature-list">
-                        <li data-i18n="features.yalidine.f1">165+ delivery centers</li>
-                        <li data-i18n="features.yalidine.f2">Real-time rate calculation</li>
-                        <li data-i18n="features.yalidine.f3">Cash on delivery support</li>
-                        <li data-i18n="features.yalidine.f4">Webhook tracking</li>
-                    </ul>
-                </div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mounir Abderrahmani · MAB Modules</span>
+    <span><a href="https://mounir1.github.io" target="_blank" rel="noopener">Portfolio</a> · <a href="https://github.com/mounirtms" target="_blank" rel="noopener">GitHub</a> · MIT-licensed cores, commercial editions</span>
+  </div>
+</footer>
 
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <div class="feature-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                        </div>
-                    </div>
-                    <h3 data-i18n="features.msi.title">Multi-Source Inventory</h3>
-                    <p data-i18n="features.msi.desc">Intelligent warehouse management with distance-based source selection and real-time stock tracking.</p>
-                    <ul class="feature-list">
-                        <li data-i18n="features.msi.f1">Distance-based fulfillment</li>
-                        <li data-i18n="features.msi.f2">Real-time synchronization</li>
-                        <li data-i18n="features.msi.f3">Stock alerts</li>
-                        <li data-i18n="features.msi.f4">Dealer contact prompts</li>
-                    </ul>
-                </div>
+<script>
+  "use strict";
+  // ---- theme ----
+  const root = document.documentElement, tkey = "mab-theme";
+  try { const s = localStorage.getItem(tkey); if (s) root.setAttribute("data-theme", s); } catch (e) {}
+  document.getElementById("theme").addEventListener("click", () => {
+    const dark = getComputedStyle(root).getPropertyValue("color-scheme").includes("dark");
+    const next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(tkey, next); } catch (e) {}
+  });
 
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <div class="feature-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                        </div>
-                    </div>
-                    <h3 data-i18n="features.checkout.title">Enhanced Checkout</h3>
-                    <p data-i18n="features.checkout.desc">Algerian address validation, pickup-source mismatch detection, modern UI/UX with mobile optimization.</p>
-                    <ul class="feature-list">
-                        <li data-i18n="features.checkout.f1">Wilaya/commune selection</li>
-                        <li data-i18n="features.checkout.f2">Distance matrix validation</li>
-                        <li data-i18n="features.checkout.f3">Mobile responsive</li>
-                        <li data-i18n="features.checkout.f4">French localization</li>
-                    </ul>
-                </div>
+  // ---- icons ----
+  const I = {
+    branches: '<path d="M6 3v12M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 3a3 3 0 1 0 0 0ZM18 9a3 3 0 1 0 0 0ZM18 9c0 4-6 2-6 6" fill="none" stroke="currentColor" stroke-width="2"/>',
+    cart: '<path d="M3 4h2l2.4 12.4a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L21 8H6M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" fill="none" stroke="currentColor" stroke-width="2"/>',
+    truck: '<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="none" stroke="currentColor" stroke-width="2"/>',
+    key: '<path d="M15 7a4 4 0 1 1-4 4M11 11l-7 7v3h3l1-1h2v-2h2l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2"/>',
+    shield: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2"/>',
+    globe: '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0c3 3 3 15 0 18M3 12h18M4.5 7h15M4.5 17h15" fill="none" stroke="currentColor" stroke-width="2"/>',
+    bell: '<path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6ZM10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2"/>',
+    user: '<path d="M4 20a8 8 0 0 1 16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="2"/>',
+    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="2"/>',
+    cloud: '<path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.4A4 4 0 0 1 17 18z" fill="none" stroke="currentColor" stroke-width="2"/>',
+    check: '<path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4"/>'
+  };
 
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <div class="feature-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        </div>
-                    </div>
-                    <h3 data-i18n="features.social.title">Social Login</h3>
-                    <p data-i18n="features.social.desc">Firebase-powered social login with Google and Facebook. Seamless checkout success page integration.</p>
-                    <ul class="feature-list">
-                        <li data-i18n="features.social.f1">Google Sign-In</li>
-                        <li data-i18n="features.social.f2">Facebook Login</li>
-                        <li data-i18n="features.social.f3">Firebase Authentication</li>
-                        <li data-i18n="features.social.f4">Secure OAuth 2.0</li>
-                    </ul>
-                </div>
+  // ---- modules ----
+  const modules = [
+    { ic: "branches", name: "Mab_SourceSelector", ver: "multi-source", d: "Let shoppers pick a branch or warehouse; per-source stock, pricing and pickup, with a storefront switcher.", f: ["Per-source salability & pricing", "Boutique switch with cart guard", "Pickup and delivery per location"] },
+    { ic: "cart", name: "Mab_CheckoutCustomization", ver: "checkout", d: "A streamlined checkout: phone validation, delivery-method selector, coupon control and guest flow.", f: ["Phone & address validation", "Delivery options in one step", "Coupon and discount rules"] },
+    { ic: "truck", name: "Mab_YalidineCarrier", ver: "shipping", d: "A carrier-integration framework with real-time rates, cash on delivery, webhooks and multi-account routing.", f: ["Live rates & COD", "Webhook parcel tracking", "Per-store account routing"] },
+    { ic: "key", name: "Mab_Core · Licensing", ver: "framework", d: "Signed, offline-verified licensing for extension vendors — the engine the whole catalogue runs on.", f: ["Ed25519 signed leases", "Per-domain, per-module, expiry", "Report or enforce mode"] },
+    { ic: "user", name: "Mab_SocialLogin", ver: "auth", d: "Social sign-in that posts only a verified token to the store; no passwords handled on the storefront.", f: ["Google & Facebook sign-in", "Token-verified sessions", "Account linking"] },
+    { ic: "shield", name: "Mab_AntiBot", ver: "security", d: "A signup guard that blocks automated account creation without a captcha wall for real customers.", f: ["Heuristic signup scoring", "Rate & pattern limits", "No captcha for humans"] },
+    { ic: "bell", name: "Mab_Notifications", ver: "messaging", d: "Order and event notifications over push and messaging channels, with per-event templates.", f: ["Web push & messaging", "Per-event templates", "Delivery logging"] },
+    { ic: "globe", name: "Mab_AdminLocale", ver: "admin", d: "Pin the admin and storefront locale independently of the browser, per user and per area.", f: ["Admin locale enforcement", "Per-user preference", "Area-aware resolution"] },
+    { ic: "cloud", name: "Mab_Cloudflare", ver: "infra", d: "Cloudflare integration for real client IPs, cache signals and edge-aware configuration.", f: ["Real visitor IP restore", "Cache-tag signalling", "Edge configuration"] },
+    { ic: "bolt", name: "Mab_Core · Performance", ver: "performance", d: "Template and config caching helpers, search-term cleanup and health checks for a leaner store.", f: ["Template & config cache", "Junk search-term purge", "Admin health checks"] }
+  ];
+  document.getElementById("module-grid").innerHTML = modules.map(m => `
+    <article class="card">
+      <div class="top">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${I[m.ic]}</svg></span>
+        <div style="min-width:0"><h3>${m.name}</h3><span class="ver">${m.ver}</span></div>
+      </div>
+      <p>${m.d}</p>
+      <ul>${m.f.map(x => `<li>${x}</li>`).join("")}</ul>
+    </article>`).join("");
 
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <div class="feature-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                        </div>
-                    </div>
-                    <h3 data-i18n="features.notifications.title">Push Notifications</h3>
-                    <p data-i18n="features.notifications.desc">WebPush API integration for abandoned cart recovery, order updates, and promotional campaigns.</p>
-                    <ul class="feature-list">
-                        <li data-i18n="features.notifications.f1">Browser push notifications</li>
-                        <li data-i18n="features.notifications.f2">Abandoned cart recovery</li>
-                        <li data-i18n="features.notifications.f3">Campaign management</li>
-                        <li data-i18n="features.notifications.f4">Analytics dashboard</li>
-                    </ul>
-                </div>
+  // ---- capabilities ----
+  const caps = [
+    ["shield", "PSR-12 &amp; reviewed", "Strict types, dependency injection, no edits to core."],
+    ["check", "Unit-tested", "Each module ships its own PHPUnit suite, run in CI."],
+    ["key", "Licensing built in", "Signed leases, keys per environment, no server call on page load."],
+    ["globe", "Multi-store ready", "Per-website, per-store configuration throughout."],
+    ["bolt", "CSP-compatible", "Front-end written to Content-Security-Policy rules."],
+    ["cloud", "Composer delivery", "Installed and updated like any Adobe Commerce package."]
+  ];
+  document.getElementById("cap-grid").innerHTML = caps.map(([i, t, s]) => `
+    <div class="cap"><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg><div><b>${t}</b><span>${s}</span></div></div>`).join("");
 
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <div class="feature-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                        </div>
-                    </div>
-                    <h3 data-i18n="features.performance.title">Performance</h3>
-                    <p data-i18n="features.performance.desc">Intelligent caching, CDN integration, and database optimization for sub-second page loads.</p>
-                    <ul class="feature-list">
-                        <li data-i18n="features.performance.f1">Smart caching</li>
-                        <li data-i18n="features.performance.f2">Cloudflare CDN</li>
-                        <li data-i18n="features.performance.f3">Elasticsearch optimization</li>
-                        <li data-i18n="features.performance.f4">Query optimization</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+  // ---- editions ----
+  const tiers = [
+    { name: "Community", who: "Open editions on the Adobe Commerce Marketplace — readable code, for evaluation and small projects.", price: "Free · Marketplace", feat: ["Core modules, open code", "Adobe Marketplace listing", "1 domain", "Community support"] },
+    { name: "Pro", who: "Paid editions sold direct — encoded build with enforced, per-domain licensing.", price: "Quote · per project", feat: ["Full catalogue, encoded build", "Up to 5 domains", "Priority support & updates", "Enforced per-domain licence"], tag: "Most asked" },
+    { name: "Enterprise", who: "For resellers and multi-brand operators.", price: "Quote · custom", feat: ["Catalogue + custom modules", "Unlimited domains", "SLA & roadmap input", "Private Composer channel"] }
+  ];
+  document.getElementById("tier-grid").innerHTML = tiers.map(t => `
+    <div class="tier${t.tag ? " feature" : ""}">
+      ${t.tag ? `<span class="tag">${t.tag}</span>` : ""}
+      <div class="name">${t.name}</div>
+      <div class="who">${t.who}</div>
+      <div class="price">${t.price}</div>
+      <ul>${t.feat.map(f => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${I.check}</svg>${f}</li>`).join("")}</ul>
+      <a class="btn ${t.tag ? "primary" : "ghost"}" href="#contact" style="justify-content:center">Request ${t.name}</a>
+    </div>`).join("");
 
-    <!-- Modules Section -->
-    <section id="modules" class="modules">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge" data-i18n="modules.badge">Our Products</span>
-                <h2 class="section-title" data-i18n="modules.title">Featured Modules</h2>
-                <p class="section-subtitle" data-i18n="modules.subtitle">Explore our most popular extensions for Algerian e-commerce</p>
-            </div>
-
-            <div class="modules-grid">
-                <div class="module-card featured">
-                    <div class="module-badge" data-i18n="modules.popular">Most Popular</div>
-                    <div class="module-header">
-                        <div class="module-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                        </div>
-                        <div class="module-info">
-                            <h3>YalidineCarrier</h3>
-                            <span class="module-version">v2.1.0</span>
-                        </div>
-                    </div>
-                    <p class="module-description" data-i18n="modules.yalidine.desc">Complete Yalidine Express integration with 165+ centers, real-time rates, and multi-account support.</p>
-                    <div class="module-features">
-                        <span data-i18n="modules.yalidine.t1">Home Delivery</span>
-                        <span data-i18n="modules.yalidine.t2">Stop Desk</span>
-                        <span data-i18n="modules.yalidine.t3">Source Pickup</span>
-                        <span data-i18n="modules.yalidine.t4">COD Support</span>
-                        <span data-i18n="modules.yalidine.t5">Webhooks</span>
-                        <span data-i18n="modules.yalidine.t6">58 Wilayas</span>
-                    </div>
-                    <div class="module-price">
-                        <span class="price-dzd">25,000 DZD</span>
-                        <span class="price-usd">$199</span>
-                    </div>
-                    <div class="module-actions">
-                        <a href="https://github.com/mounirtms/mounirtms.github.io" class="btn btn-small" target="_blank" data-i18n="modules.docs">Documentation</a>
-                        <a href="https://github.com/mounirtms/mounirtms.github.io" class="btn btn-small btn-outline" target="_blank" data-i18n="modules.github">View on GitHub</a>
-                    </div>
-                </div>
-
-                <div class="module-card">
-                    <div class="module-header">
-                        <div class="module-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-                        </div>
-                        <div class="module-info">
-                            <h3>SourceSelector</h3>
-                            <span class="module-version">v2.1.0</span>
-                        </div>
-                    </div>
-                    <p class="module-description" data-i18n="modules.source.desc">Intelligent multi-source inventory with distance-based selection and real-time stock alerts.</p>
-                    <div class="module-features">
-                        <span data-i18n="modules.source.f1">Distance-based</span>
-                        <span data-i18n="modules.source.f2">Real-time Sync</span>
-                        <span data-i18n="modules.source.f3">Stock Alerts</span>
-                        <span data-i18n="modules.source.f4">Multi-warehouse</span>
-                    </div>
-                    <div class="module-price">
-                        <span class="price-dzd">18,000 DZD</span>
-                        <span class="price-usd">$149</span>
-                    </div>
-                    <div class="module-actions">
-                        <a href="https://github.com/mounirtms/mounirtms.github.io" class="btn btn-small" target="_blank" data-i18n="modules.learn">Learn More</a>
-                    </div>
-                </div>
-
-                <div class="module-card">
-                    <div class="module-header">
-                        <div class="module-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                        </div>
-                        <div class="module-info">
-                            <h3>CheckoutCustomization</h3>
-                            <span class="module-version">v2.1.0</span>
-                        </div>
-                    </div>
-                    <p class="module-description" data-i18n="modules.checkout.desc">Enhanced checkout with Algerian address validation and pickup-source mismatch detection.</p>
-                    <div class="module-features">
-                        <span data-i18n="modules.checkout.f1">Wilaya Validation</span>
-                        <span data-i18n="modules.checkout.f2">Distance Matrix</span>
-                        <span data-i18n="modules.checkout.f3">Mobile UI</span>
-                        <span data-i18n="modules.checkout.f4">French Locale</span>
-                    </div>
-                    <div class="module-price">
-                        <span class="price-dzd">12,000 DZD</span>
-                        <span class="price-usd">$99</span>
-                    </div>
-                    <div class="module-actions">
-                        <a href="https://github.com/mounirtms/mounirtms.github.io" class="btn btn-small" target="_blank" data-i18n="modules.learn">Learn More</a>
-                    </div>
-                </div>
-
-                <div class="module-card">
-                    <div class="module-header">
-                        <div class="module-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        </div>
-                        <div class="module-info">
-                            <h3>SocialLogin</h3>
-                            <span class="module-version">v2.1.0</span>
-                        </div>
-                    </div>
-                    <p class="module-description" data-i18n="modules.social.desc">Firebase Authentication with Google and Facebook login for seamless customer onboarding.</p>
-                    <div class="module-features">
-                        <span data-i18n="modules.social.f1">Google Sign-In</span>
-                        <span data-i18n="modules.social.f2">Facebook Login</span>
-                        <span data-i18n="modules.social.f3">Firebase Auth</span>
-                        <span data-i18n="modules.social.f4">OAuth 2.0</span>
-                    </div>
-                    <div class="module-price">
-                        <span class="price-dzd">10,000 DZD</span>
-                        <span class="price-usd">$79</span>
-                    </div>
-                    <div class="module-actions">
-                        <a href="https://github.com/mounirtms/mounirtms.github.io" class="btn btn-small" target="_blank" data-i18n="modules.learn">Learn More</a>
-                    </div>
-                </div>
-
-                <div class="module-card">
-                    <div class="module-header">
-                        <div class="module-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                        </div>
-                        <div class="module-info">
-                            <h3>Notifications</h3>
-                            <span class="module-version">v2.1.0</span>
-                        </div>
-                    </div>
-                    <p class="module-description" data-i18n="modules.notifications.desc">Push notification system for abandoned cart recovery and customer engagement campaigns.</p>
-                    <div class="module-features">
-                        <span data-i18n="modules.notifications.f1">WebPush API</span>
-                        <span data-i18n="modules.notifications.f2">Cart Recovery</span>
-                        <span data-i18n="modules.notifications.f3">Campaigns</span>
-                        <span data-i18n="modules.notifications.f4">Analytics</span>
-                    </div>
-                    <div class="module-price">
-                        <span class="price-dzd">12,000 DZD</span>
-                        <span class="price-usd">$99</span>
-                    </div>
-                    <div class="module-actions">
-                        <a href="https://github.com/mounirtms/mounirtms.github.io" class="btn btn-small" target="_blank" data-i18n="modules.learn">Learn More</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="view-all">
-                <a href="https://github.com/mounirtms/mounirtms.github.io" class="btn btn-primary" target="_blank" data-i18n="modules.viewall">View All 28 Modules on GitHub</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge" data-i18n="pricing.badge">Flexible Pricing</span>
-                <h2 class="section-title" data-i18n="pricing.title">Pricing</h2>
-                <p class="section-subtitle" data-i18n="pricing.subtitle">Choose the perfect package for your business</p>
-            </div>
-
-            <div class="pricing-tabs">
-                <button class="tab-btn active" data-tab="algeria">
-                    <span class="tab-icon">ðŸ‡©ðŸ‡¿</span>
-                    <span data-i18n="pricing.algeria">Algerian Market (DZD)</span>
-                </button>
-                <button class="tab-btn" data-tab="international">
-                    <span class="tab-icon">ðŸŒ</span>
-                    <span data-i18n="pricing.international">International (USD)</span>
-                </button>
-            </div>
-
-            <div id="algeria" class="pricing-content active">
-                <div class="pricing-grid">
-                    <div class="pricing-card">
-                        <h3 data-i18n="pricing.starter.name">Starter</h3>
-                        <div class="price">25,000 - 60,000 DZD</div>
-                        <p class="price-subtitle" data-i18n="pricing.starter.subtitle">Perfect for small businesses</p>
-                        <ul class="pricing-features">
-                            <li data-i18n="pricing.starter.f1">1-3 modules</li>
-                            <li data-i18n="pricing.starter.f2">Basic configuration</li>
-                            <li data-i18n="pricing.starter.f3">Email support</li>
-                            <li data-i18n="pricing.starter.f4">6 months updates</li>
-                            <li data-i18n="pricing.starter.f5">French localization</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-outline" data-i18n="pricing.cta">Get Started</a>
-                    </div>
-
-                    <div class="pricing-card popular">
-                        <div class="popular-badge" data-i18n="pricing.popular">Most Popular</div>
-                        <h3 data-i18n="pricing.professional.name">Professional</h3>
-                        <div class="price">80,000 - 150,000 DZD</div>
-                        <p class="price-subtitle" data-i18n="pricing.professional.subtitle">For growing businesses</p>
-                        <ul class="pricing-features">
-                            <li data-i18n="pricing.professional.f1">5-10 modules</li>
-                            <li data-i18n="pricing.professional.f2">Priority email + chat</li>
-                            <li data-i18n="pricing.professional.f3">Advanced configuration</li>
-                            <li data-i18n="pricing.professional.f4">12 months updates</li>
-                            <li data-i18n="pricing.professional.f5">Training session included</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-primary" data-i18n="pricing.cta">Get Started</a>
-                    </div>
-
-                    <div class="pricing-card">
-                        <h3 data-i18n="pricing.enterprise.name">Enterprise</h3>
-                        <div class="price">200,000+ DZD</div>
-                        <p class="price-subtitle" data-i18n="pricing.enterprise.subtitle">For large operations</p>
-                        <ul class="pricing-features">
-                            <li data-i18n="pricing.enterprise.f1">Full suite (28 modules)</li>
-                            <li data-i18n="pricing.enterprise.f2">Priority phone support</li>
-                            <li data-i18n="pricing.enterprise.f3">Custom development</li>
-                            <li data-i18n="pricing.enterprise.f4">24 months updates</li>
-                            <li data-i18n="pricing.enterprise.f5">On-site training</li>
-                            <li data-i18n="pricing.enterprise.f6">Dedicated account manager</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-outline" data-i18n="pricing.contact">Contact Us</a>
-                    </div>
-                </div>
-            </div>
-
-            <div id="international" class="pricing-content">
-                <div class="pricing-grid">
-                    <div class="pricing-card">
-                        <h3 data-i18n="pricing.community.name">Community</h3>
-                        <div class="price">$79 - $199</div>
-                        <p class="price-subtitle" data-i18n="pricing.community.subtitle">Per module license</p>
-                        <ul class="pricing-features">
-                            <li data-i18n="pricing.community.f1">Single domain</li>
-                            <li data-i18n="pricing.community.f2">Email support</li>
-                            <li data-i18n="pricing.community.f3">12 months updates</li>
-                            <li data-i18n="pricing.community.f4">Community forum</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-outline" data-i18n="pricing.purchase">Purchase</a>
-                    </div>
-
-                    <div class="pricing-card popular">
-                        <div class="popular-badge" data-i18n="pricing.bestvalue">Best Value</div>
-                        <h3 data-i18n="pricing.business.name">Business</h3>
-                        <div class="price">$299 - $599</div>
-                        <p class="price-subtitle" data-i18n="pricing.business.subtitle">5 modules bundle</p>
-                        <ul class="pricing-features">
-                            <li data-i18n="pricing.business.f1">Up to 5 domains</li>
-                            <li data-i18n="pricing.business.f2">Email + chat support</li>
-                            <li data-i18n="pricing.business.f3">12 months updates</li>
-                            <li data-i18n="pricing.business.f4">Priority bug fixes</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-primary" data-i18n="pricing.purchase">Purchase</a>
-                    </div>
-
-                    <div class="pricing-card">
-                        <h3 data-i18n="pricing.enterprise2.name">Enterprise</h3>
-                        <div class="price">$999+</div>
-                        <p class="price-subtitle" data-i18n="pricing.enterprise2.subtitle">Full suite license</p>
-                        <ul class="pricing-features">
-                            <li data-i18n="pricing.enterprise2.f1">Unlimited domains</li>
-                            <li data-i18n="pricing.enterprise2.f2">Priority support</li>
-                            <li data-i18n="pricing.enterprise2.f3">24 months updates</li>
-                            <li data-i18n="pricing.enterprise2.f4">Custom development</li>
-                            <li data-i18n="pricing.enterprise2.f5">White-label options</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-outline" data-i18n="pricing.contact">Contact Us</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge" data-i18n="about.badge">Our Story</span>
-                <h2 class="section-title" data-i18n="about.title">About MAB Modules</h2>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p data-i18n="about.p1">MAB Modules was born from real-world experience building e-commerce solutions for the Algerian market. After facing the challenges of integrating local shipping providers, managing multi-location inventory, and creating culturally-relevant checkout experiences, we decided to build a comprehensive solution.</p>
-
-                    <h3 data-i18n="about.mission.title">Our Mission</h3>
-                    <p data-i18n="about.mission.desc">To provide professional, affordable, and culturally-appropriate e-commerce extensions for Algerian businesses looking to compete in the digital economy.</p>
-
-                    <h3 data-i18n="about.values.title">Our Values</h3>
-                    <ul class="values-list">
-                        <li><strong data-i18n="about.values.v1t">Quality First:</strong> <span data-i18n="about.values.v1d">Enterprise-grade code with professional documentation</span></li>
-                        <li><strong data-i18n="about.values.v2t">Local Focus:</strong> <span data-i18n="about.values.v2d">Built specifically for Algerian market needs</span></li>
-                        <li><strong data-i18n="about.values.v3t">Affordable:</strong> <span data-i18n="about.values.v3d">Competitive pricing for businesses of all sizes</span></li>
-                        <li><strong data-i18n="about.values.v4t">Support:</strong> <span data-i18n="about.values.v4d">Dedicated assistance in French and Arabic</span></li>
-                        <li><strong data-i18n="about.values.v5t">Innovation:</strong> <span data-i18n="about.values.v5d">Continuous improvement based on real feedback</span></li>
-                    </ul>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-box">
-                        <div class="stat-number">38+</div>
-                        <div class="stat-label" data-i18n="about.stats.sessions">Development Sessions</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-number">28</div>
-                        <div class="stat-label" data-i18n="about.stats.modules">Professional Modules</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-number">500+</div>
-                        <div class="stat-label" data-i18n="about.stats.files">Code Files</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-number">100%</div>
-                        <div class="stat-label" data-i18n="about.stats.focus">Algerian Market Focus</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge" data-i18n="contact.badge">Let's Talk</span>
-                <h2 class="section-title" data-i18n="contact.title">Get in Touch</h2>
-                <p class="section-subtitle" data-i18n="contact.subtitle">Ready to transform your Algerian e-commerce store?</p>
-            </div>
-
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <h3 data-i18n="contact.info">Contact Information</h3>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        </div>
-                        <div>
-                            <strong>Mounir Abderrahmani</strong>
-                            <p data-i18n="contact.role">Senior Full Stack Developer & Magento Certified Expert</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        </div>
-                        <div>
-                            <strong data-i18n="contact.email.label">Email:</strong>
-                            <a href="mailto:mounir.webdev@gmail.com">mounir.webdev@gmail.com</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                        </div>
-                        <div>
-                            <strong data-i18n="contact.portfolio.label">Portfolio:</strong>
-                            <a href="https://mounir1.github.io" target="_blank">mounir1.github.io</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                        </div>
-                        <div>
-                            <strong data-i18n="contact.github.label">GitHub:</strong>
-                            <a href="https://github.com/mounirtms" target="_blank">github.com/mounirtms</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        </div>
-                        <div>
-                            <strong data-i18n="contact.hours.label">Support Hours:</strong>
-                            <p data-i18n="contact.hours.value">Sunday - Thursday: 9:00 AM - 6:00 PM (Algeria Time)</p>
-                            <p data-i18n="contact.hours.email">Email support: 24/7</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="contact-form">
-                    <h3 data-i18n="contact.form.title">Send us a message</h3>
-                    <form id="contact-form">
-                        <div class="form-group">
-                            <label for="name" data-i18n="contact.form.name">Name *</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email" data-i18n="contact.form.email">Email *</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="company" data-i18n="contact.form.company">Company</label>
-                            <input type="text" id="company" name="company">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="modules" data-i18n="contact.form.modules">Modules Interested In</label>
-                            <select id="contact-modules" name="modules" multiple>
-                                <option value="YalidineCarrier">YalidineCarrier</option>
-                                <option value="SourceSelector">SourceSelector</option>
-                                <option value="CheckoutCustomization">CheckoutCustomization</option>
-                                <option value="SocialLogin">SocialLogin</option>
-                                <option value="Notifications">Notifications</option>
-                                <option value="Full Suite">Full Suite</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message" data-i18n="contact.form.message">Message *</label>
-                            <textarea id="message" name="message" rows="5" required></textarea>
-                        </div>
-
-                        <div class="form-status" id="form-status" style="display:none;"></div>
-
-                        <button type="submit" class="btn btn-primary btn-full" id="submit-btn" data-i18n="contact.form.submit">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <div class="footer-brand">
-                        <div class="logo-icon">
-                            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect width="40" height="40" rx="8" fill="url(#logo-gradient2)"/>
-                                <path d="M12 28V14L20 22L28 14V28" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                <defs>
-                                    <linearGradient id="logo-gradient2" x1="0" y1="0" x2="40" y2="40">
-                                        <stop stop-color="#4F46E5"/>
-                                        <stop offset="1" stop-color="#7C3AED"/>
-                                    </linearGradient>
-                                </defs>
-                            </svg>
-                        </div>
-                        <span>MAB Modules</span>
-                    </div>
-                    <p data-i18n="footer.desc">Professional Magento 2 Extensions for the Algerian Market</p>
-                    <div class="social-links">
-                        <a href="https://github.com/mounirtms" target="_blank" aria-label="GitHub">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 2.95.957.857-.238 1.767-.357 2.675-.36.91.003 1.816.122 2.675.36 1.942-1.279 2.946-.958 2.946-.958.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        </a>
-                        <a href="https://mounir1.github.io" target="_blank" aria-label="Portfolio">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                        </a>
-                        <a href="mailto:mounir.webdev@gmail.com" aria-label="Email">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        </a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4 data-i18n="footer.links">Quick Links</h4>
-                    <ul>
-                        <li><a href="#features" data-i18n="nav.features">Features</a></li>
-                        <li><a href="#modules" data-i18n="nav.modules">Modules</a></li>
-                        <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
-                        <li><a href="#about" data-i18n="nav.about">About</a></li>
-                        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4 data-i18n="footer.docs">Documentation</h4>
-                    <ul>
-                        <li><a href="MAB_MODULES_COMPREHENSIVE_REPORT.md" target="_blank" data-i18n="footer.report">Comprehensive Report</a></li>
-                        <li><a href="https://github.com/mounirtms/mounirtms.github.io" target="_blank" data-i18n="footer.repo">GitHub Repository</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Techno Stationery. <span data-i18n="footer.credit">Built with excellence by Mounir Abderrahmani.</span> MIT License.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="assets/js/i18n.js"></script>
-    <script src="assets/js/main.js"></script>
+  // ---- contact ----
+  const email = "mounir.webdev@gmail.com";
+  document.getElementById("copy-email").addEventListener("click", async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(email); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); }
+    catch (err) { const r = document.createRange(); r.selectNode(document.getElementById("email")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; setTimeout(() => b.textContent = "Copy", 1500); }
+  });
+  document.getElementById("quote").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("q-name").value.trim();
+    const mods = document.getElementById("q-mods").value;
+    const msg = document.getElementById("q-msg").value.trim();
+    const note = document.getElementById("q-note");
+    const body = encodeURIComponent(`Modules: ${mods}\n\n${msg}\n\n— ${name}`);
+    const subject = encodeURIComponent(`MAB Modules — request (${mods})`);
+    note.hidden = false; note.className = "note ok";
+    note.innerHTML = `Thanks, ${name || "there"}. Your request is ready — email it to <b>${email}</b>, or <a href="mailto:${email}?subject=${subject}&body=${body}">open your mail app</a>. If the link does nothing, copy the address above.`;
+  });
+</script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 
 **Professional Magento 2 Extensions for the Algerian E-commerce Market**
 
-*Developed by Mounir Abderrahmani | Techno Stationery*
+*Developed by Mounir Abderrahmani | MAB Modules*
 
 </div>
 
@@ -215,7 +215,7 @@ Admin → Stores → Configuration → MAB Extensions → License Management
 **Version**: 2.1.0 | **Status**: Production Ready ✅ | **Priority**: CRITICAL
 
 #### Overview
-Comprehensive integration with Yalidine Express, Algeria's leading logistics provider. This module enables real-time shipping rate calculation, parcel management, and multi-account support for Techno Stationery stores.
+Comprehensive integration with Yalidine Express, Algeria's leading logistics provider. This module enables real-time shipping rate calculation, parcel management, and multi-account support for MAB Modules stores.
 
 #### Feature Matrix
 
@@ -249,7 +249,7 @@ Comprehensive integration with Yalidine Express, Algeria's leading logistics pro
 - 24-58 hour pickup availability
 
 **3. Source Pickup (Retrait en magasin)**
-- Pickup from Techno Stationery retail locations
+- Pickup from MAB Modules retail locations
 - Distance-based validation
 - Transfer fee calculation for mismatched sources
 
@@ -891,7 +891,7 @@ MAB modules are designed for seamless migration from Magento Open Source to Adob
 
 ### Applied Development Suites
 
-The MAB modules have been developed and tested through **38+ development sessions** on the Beta Techno Stationery environment.
+The MAB modules have been developed and tested through **38+ development sessions** on the MAB Modules environment.
 
 #### Session Breakdown
 
@@ -1005,7 +1005,7 @@ Key dependency chains:
 - **Portfolio**: https://mounir1.github.io
 - **Email**: mounir.webdev@gmail.com
 - **GitHub**: https://github.com/mounirtms
-- **Company**: Techno Stationery
+- **Company**: MAB Modules
 
 ---
 
@@ -1088,6 +1088,6 @@ Key dependency chains:
 
 [GitHub](https://github.com/mounirtms) | [Portfolio](https://mounir1.github.io) | [Email](mailto:mounir.webdev@gmail.com)
 
-© 2026 Techno Stationery | MIT License
+© 2026 MAB Modules | MIT License
 
 </div>
